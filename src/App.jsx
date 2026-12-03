@@ -12,11 +12,15 @@ function App() {
 
   return (
     <div>
-      <Header 
-       title="header"
-       leftChild={<Button text="Left"/>}
-       rightChild={<Button text="right"/>}
+      <Header
+        title="header"
+        leftChild={<Button text="Left" />}
+        rightChild={<Button text="right" />}
       />
+      <Button text="123" type="POSITIVE"
+        onClick={() => console.log('positive')} />
+      <Button text="456" type="NEGATIVE"
+        onClick={() => console.log('negative')} />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/new' element={<New />} />
