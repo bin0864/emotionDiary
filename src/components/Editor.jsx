@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Button from './Button'
 import EmotionItem from './EmotionItem'
 import { useNavigate } from 'react-router-dom'
@@ -6,7 +6,7 @@ import { emotionList } from '../util/constants'
 import { getStringDate } from '../util/getStringDate'
 import './Editor.css'
 
-const Editor = ({ onSubmit }) => {
+const Editor = ({ initData, onSubmit }) => {
   const nav = useNavigate()
 
   const [input, setInput] = useState({
@@ -14,6 +14,18 @@ const Editor = ({ onSubmit }) => {
     emotionId: null,
     content: ""
   })
+
+  // 기존 일기 데이터 불러오기
+  useEffect(() => {
+    if (initData) {
+      setInput({
+        ...initData,
+        createdDate: getStringDate(
+          new Date(initData.createdDate)
+        )
+      })
+    }
+  }, [initData])
 
   const onChangeInput = (e) => {
     const { name, value } = e.target
@@ -109,7 +121,7 @@ const Editor = ({ onSubmit }) => {
         />
 
         <Button
-          text="작성완료"
+          text={initData ? "수정완료" : "작성완료"}
           type="POSITIVE"
           onClick={onClickSubmit}
         />
