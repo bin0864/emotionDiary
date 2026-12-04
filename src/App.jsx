@@ -1,4 +1,3 @@
-
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
 import Diary from './pages/Diary'
@@ -6,9 +5,13 @@ import Edit from './pages/Edit'
 import Home from './pages/Home'
 import New from './pages/New'
 import NotFound from './pages/NotFound'
-import Header from './components/Header'
-import Button from './components/Button'
-import { createContext, useEffect, useReducer, useRef, useState } from 'react'
+import {
+  createContext,
+  useEffect,
+  useReducer,
+  useRef,
+  useState
+} from 'react'
 
 export const DiaryStateContext = createContext()
 export const DiaryDispatchContext = createContext()
@@ -16,77 +19,87 @@ export const DiaryDispatchContext = createContext()
 const mockData = [
   {
     id: 1,
-    createdDate: new Date("2026-12-03").getTime(),
+    createdDate: new Date("2026-12-03T00:00:00").getTime(),
     emotionId: 1,
     content: '1번 일기 내용'
   },
   {
     id: 2,
-    createdDate: new Date("2026-12-01").getTime(),
+    createdDate: new Date("2026-12-01T00:00:00").getTime(),
     emotionId: 2,
     content: '2번 일기 내용'
   },
   {
     id: 3,
-    createdDate: new Date("2026-11-07").getTime(),
+    createdDate: new Date("2026-11-07T00:00:00").getTime(),
     emotionId: 3,
     content: '3번 일기 내용'
   },
 ]
+
 const reducer = (state, action) => {
   switch (action.type) {
     case "INIT":
       return action.data
+
     case "CREATE":
       return [action.data, ...state]
+
     case "UPDATE":
       return state.map((item) =>
-        String(item.id) == String(action.data.id) ?
-          action.data : item
+        String(item.id) === String(action.data.id)
+          ? action.data
+          : item
       )
+
     case "DELETE":
       return state.filter(
         (item) => String(item.id) !== String(action.id)
       )
-    default: return state
+
+    default:
+      return state
   }
 }
 
 function App() {
   const [data, dispatch] = useReducer(reducer, mockData)
-  const idRef = useRef(3)
+  const idRef = useRef(4)
   const [isDataLoaded, setIsDataLoaded] = useState(false)
+
   useEffect(() => {
     dispatch({
       type: "INIT",
       data: mockData
     })
+
     setIsDataLoaded(true)
   }, [])
 
-
-  const onCreate = (createDate, emotionId, content) => {
+  const onCreate = (createdDate, emotionId, content) => {
     dispatch({
-      type: 'CREATE',
+      type: "CREATE",
       data: {
         id: idRef.current++,
-        createDate,
+        createdDate,
         emotionId,
         content
       }
     })
   }
-  const onUpdate = (id, createDate, emotionId, content) => {
+
+  const onUpdate = (id, createdDate, emotionId, content) => {
     dispatch({
       type: "UPDATE",
       data: {
         id,
-        createDate,
+        createdDate,
         emotionId,
         content
       }
     })
   }
+
   const onDelete = (id) => {
     dispatch({
       type: "DELETE",
@@ -97,11 +110,12 @@ function App() {
   if (!isDataLoaded) {
     return <div>데이터를 불러오는 중입니다.</div>
   }
+
   return (
-
     <DiaryStateContext.Provider value={data}>
-      <DiaryDispatchContext.Provider value={{onCreate,onUpdate,onDelete}}>
-
+      <DiaryDispatchContext.Provider
+        value={{ onCreate, onUpdate, onDelete }}
+      >
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/new' element={<New />} />
@@ -111,7 +125,6 @@ function App() {
         </Routes>
       </DiaryDispatchContext.Provider>
     </DiaryStateContext.Provider>
-
   )
 }
 
