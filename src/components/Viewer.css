@@ -1,0 +1,67 @@
+.Viewer {
+    padding: 20px 0;
+}
+
+/* 섹션 공통 */
+.Viewer .viewer-section {
+    margin-bottom: 50px;
+}
+
+.Viewer .viewer-section h4 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* 감정 이미지 영역 */
+.Viewer .emotion-img-wrapper {
+    width: 100%;
+    padding: 20px 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: transparent;
+}
+
+/* 감정 이모티콘 */
+.Viewer .emotion-img-wrapper img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+/* 일기 내용 영역 */
+.Viewer .content-wrapper {
+    width: 100%;
+    min-height: 220px;
+    background-color: #eee;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.Viewer .content-wrapper p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 480px) {
+    .Viewer .viewer-section h4 {
+        font-size: 18px;
+    }
+
+    .Viewer .emotion-img-wrapper img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .Viewer .content-wrapper p {
+        font-size: 16px;
+    }
+}
