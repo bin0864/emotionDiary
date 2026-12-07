@@ -4,7 +4,7 @@ import Header from '../components/Header'
 import Button from '../components/Button'
 import Editor from '../components/Editor'
 import { DiaryDispatchContext, DiaryStateContext } from '../App'
-import useDiary from '../hooks/useDiary'
+import useTitle from '../hooks/useTitle'
 
 const Edit = () => {
     const { id } = useParams()
@@ -14,6 +14,9 @@ const Edit = () => {
     const { onDelete, onUpdate } = useContext(DiaryDispatchContext)
 
     const [curDiaryItem, setCurDiaryItem] = useState(null)
+
+    // 브라우저 탭 제목 설정
+    useTitle(`${id}번의 일기 수정하기`)
 
     useEffect(() => {
         const currentDiaryItem = data.find(

@@ -5,6 +5,7 @@ import Edit from './pages/Edit'
 import Home from './pages/Home'
 import New from './pages/New'
 import NotFound from './pages/NotFound'
+import ThemeToggle from './components/ThemeToggle'
 
 import {
   createContext,
@@ -16,6 +17,7 @@ import {
 
 export const DiaryStateContext = createContext()
 export const DiaryDispatchContext = createContext()
+export const ThemeContext = createContext()
 
 const reducer = (state, action) => {
   let nextState
@@ -50,10 +52,35 @@ const reducer = (state, action) => {
 }
 
 function App() {
+
+  // 테마 초기값 설정
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme')
+    return savedTheme === 'dark' ? 'dark' : 'light'
+  })
+
   const [data, dispatch] = useReducer(reducer, [])
   const idRef = useRef(0)
   const [isDataLoaded, setIsDataLoaded] = useState(false)
 
+  // 테마 적용 및 저장
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      'dark',
+      theme === 'dark'
+    )
+
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  // 테마 변경
+  const toggleTheme = () => {
+    setTheme((prev) =>
+      prev === 'dark' ? 'light' : 'dark'
+    )
+  }
+
+  // 기존 일기 데이터 불러오기
   useEffect(() => {
     const storedData = localStorage.getItem('diary')
 
@@ -96,12 +123,14 @@ function App() {
     }
   }, [])
 
+  // 일기 데이터 저장
   useEffect(() => {
     if (isDataLoaded) {
       localStorage.setItem('diary', JSON.stringify(data))
     }
   }, [data, isDataLoaded])
 
+  // 일기 생성
   const onCreate = (createdDate, emotionId, content) => {
     dispatch({
       type: "CREATE",
@@ -114,6 +143,7 @@ function App() {
     })
   }
 
+  // 일기 수정
   const onUpdate = (id, createdDate, emotionId, content) => {
     dispatch({
       type: "UPDATE",
@@ -126,6 +156,7 @@ function App() {
     })
   }
 
+  // 일기 삭제
   const onDelete = (id) => {
     dispatch({
       type: "DELETE",
@@ -138,19 +169,28 @@ function App() {
   }
 
   return (
-    <DiaryStateContext.Provider value={data}>
-      <DiaryDispatchContext.Provider
-        value={{ onCreate, onUpdate, onDelete }}
-      >
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/new' element={<New />} />
-          <Route path='/edit/:id' element={<Edit />} />
-          <Route path='/diary/:id' element={<Diary />} />
-          <Route path='*' element={<NotFound />} />
-        </Routes>
-      </DiaryDispatchContext.Provider>
-    </DiaryStateContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <ThemeToggle/>
+
+      <DiaryStateContext.Provider value={data}>
+
+        <DiaryDispatchContext.Provider
+          value={{ onCreate, onUpdate, onDelete }}
+        >
+
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/new' element={<New />} />
+            <Route path='/edit/:id' element={<Edit />} />
+            <Route path='/diary/:id' element={<Diary />} />
+            <Route path='*' element={<NotFound />} />
+          </Routes>
+
+        </DiaryDispatchContext.Provider>
+
+      </DiaryStateContext.Provider>
+
+    </ThemeContext.Provider>
   )
 }
 

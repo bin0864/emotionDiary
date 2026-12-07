@@ -4,15 +4,27 @@
 
 .Editor section h4 {
     font-size: 22px;
+    color: var(--text);
 }
 
+/* 입력창 공통 */
 .Editor section input,
 .Editor section textarea {
-    background-color: #eee;
-    border: none;
+    background-color: var(--sub-bg);
+    color: var(--text);
+
+    border: 1px solid transparent;
     border-radius: 5px;
+
     padding: 10px 20px;
     font-size: 20px;
+    outline: none;
+}
+
+/* 입력창 선택 */
+.Editor section input:focus,
+.Editor section textarea:focus {
+    border-color: #64c964;
 }
 
 /* 감정 영역 */
@@ -33,22 +45,39 @@
     min-width: 0;
 }
 
-/* 일기 작성 영역 */
+/* 일기 내용 */
 .Editor .content-section {
     display: flex;
     flex-direction: column;
 }
 
 .Editor .content-section textarea {
-    flex: 1;
     width: 100%;
     min-height: 200px;
-    box-sizing: border-box;
+
+    line-height: 1.7;
     resize: vertical;
 }
 
-/* 버튼 영역 */
+/* 하단 버튼 */
 .Editor .button-section {
     display: flex;
     justify-content: space-between;
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+    .Editor section {
+        margin-bottom: 30px;
+    }
+
+    .Editor section h4 {
+        font-size: 20px;
+    }
+
+    .Editor section input,
+    .Editor section textarea {
+        font-size: 18px;
+        padding: 12px;
+    }
 }

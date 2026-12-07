@@ -4,64 +4,157 @@
 
 /* 섹션 공통 */
 .Viewer .viewer-section {
+    width: 100%;
     margin-bottom: 50px;
 }
 
 .Viewer .viewer-section h4 {
     font-size: 22px;
-    margin-bottom: 20px;
+    margin: 0 0 25px;
+    color: var(--text);
 }
 
-/* 감정 이미지 영역 */
+/* 오늘의 감정 영역 */
+.Viewer .emotion-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+/* 제목 중앙 정렬 */
+.Viewer .emotion-section h4 {
+    text-align: center;
+}
+
+/* 감정 카드 */
 .Viewer .emotion-img-wrapper {
-    width: 100%;
-    padding: 20px 0;
+    width: 240px;
+    height: 240px;
 
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
 
-    background-color: transparent;
+    gap: 15px;
+    margin: 0 auto;
+    padding: 25px;
+
+    border-radius: 8px;
 }
 
-/* 감정 이모티콘 */
+/* 감정 이미지 */
 .Viewer .emotion-img-wrapper img {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
     display: block;
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
 }
 
-/* 일기 내용 영역 */
+/* 감정 상태 */
+.Viewer .emotion-name {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 완전 좋음 */
+.Viewer .emotion-img-wrapper-1 {
+    background-color: rgb(100, 201, 100);
+}
+
+/* 좋음 */
+.Viewer .emotion-img-wrapper-2 {
+    background-color: rgb(157, 215, 114);
+}
+
+/* 그럭저럭 */
+.Viewer .emotion-img-wrapper-3 {
+    background-color: rgb(253, 206, 23);
+}
+
+/* 나쁨 */
+.Viewer .emotion-img-wrapper-4 {
+    background-color: rgb(253, 132, 70);
+}
+
+/* 완전 나쁨 */
+.Viewer .emotion-img-wrapper-5 {
+    background-color: rgb(253, 86, 95);
+}
+
+/* 일기 영역 */
+.Viewer .diary-content-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* 일기 내용 박스 */
 .Viewer .content-wrapper {
     width: 100%;
     min-height: 220px;
-    background-color: #eee;
+
+    background-color: var(--soft-bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 20px;
-    box-sizing: border-box;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
 }
 
+/* 일기 내용 텍스트 */
 .Viewer .content-wrapper p {
     margin: 0;
+
     font-size: 20px;
     line-height: 1.8;
+    color: var(--text);
+
     white-space: pre-wrap;
     overflow-wrap: break-word;
 }
 
 /* 모바일 반응형 */
 @media (max-width: 480px) {
+
+    .Viewer .viewer-section {
+        margin-bottom: 40px;
+    }
+
     .Viewer .viewer-section h4 {
         font-size: 18px;
     }
 
+    .Viewer .emotion-img-wrapper {
+        width: 200px;
+        height: 200px;
+        padding: 20px;
+        gap: 10px;
+    }
+
     .Viewer .emotion-img-wrapper img {
-        width: 120px;
-        height: 120px;
+        width: 110px;
+        height: 110px;
+    }
+
+    .Viewer .emotion-name {
+        font-size: 17px;
+    }
+
+    .Viewer .content-wrapper {
+        min-height: 200px;
+        padding: 15px;
     }
 
     .Viewer .content-wrapper p {
-        font-size: 16px;
+        font-size: 18px;
     }
 }

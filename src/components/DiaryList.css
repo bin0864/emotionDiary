@@ -1,16 +1,81 @@
-.DiaryList .menu-bar{
+/* 상단 메뉴 */
+.DiaryList .menu-bar {
     display: flex;
     margin: 20px 0;
     gap: 10px;
 }
-.DiaryList .menu-bar select{
+
+/* 정렬 선택 */
+.DiaryList .menu-bar select {
     cursor: pointer;
+
     border: none;
-    background-color: #eee;
+    background-color: var(--sub-bg);
+    color: var(--text);
+
     padding: 10px 20px;
     border-radius: 5px;
     font-size: 18px;
 }
-.DiaryList .menu-bar button{
+
+.DiaryList .menu-bar button {
     flex: 1;
+}
+
+/* 검색 영역 */
+.DiaryList .search-bar {
+    margin: 20px 0;
+}
+
+/* 검색 입력창 */
+.DiaryList .search-bar input {
+    width: 100%;
+    padding: 12px 15px;
+
+    background-color: var(--soft-bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    font-size: 20px;
+    outline: none;
+}
+
+.DiaryList .search-bar input::placeholder {
+    color: var(--placeholder);
+}
+
+.DiaryList .search-bar input:focus {
+    border-color: #64c964;
+}
+
+/* 일기 목록 */
+.DiaryList .list-wrapper {
+    width: 100%;
+}
+
+/* 일기 또는 검색 결과가 없는 경우 */
+.DiaryList .empty-message {
+    padding: 90px 0;
+
+    text-align: center;
+    font-size: 22px;
+    color: var(--sub-text);
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+    .DiaryList .menu-bar {
+        gap: 8px;
+    }
+
+    .DiaryList .menu-bar select {
+        padding: 10px 12px;
+        font-size: 17px;
+    }
+
+    .DiaryList .search-bar input {
+        font-size: 18px;
+    }
 }

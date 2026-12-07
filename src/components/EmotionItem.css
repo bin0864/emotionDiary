@@ -1,7 +1,10 @@
 .EmotionItem {
     padding: 20px 0;
+
+    background-color: var(--sub-bg);
+    color: var(--text);
+
     text-align: center;
-    background-color: #eee;
     border-radius: 5px;
     cursor: pointer;
 
@@ -10,7 +13,11 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-sizing: border-box;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.2s ease;
 }
 
 .EmotionItem img {
@@ -20,35 +27,54 @@
 }
 
 .EmotionItem > div {
-    font-size: 14px;
+    font-size: 18px;
 }
 
-/* 완전 좋음 */
+/* 선택된 감정 카드 */
 .EmotionItem.item_on_1 {
     color: white;
     background-color: rgb(100, 201, 100);
 }
 
-/* 좋음 */
 .EmotionItem.item_on_2 {
     color: white;
     background-color: rgb(157, 215, 114);
 }
 
-/* 그럭저럭 */
 .EmotionItem.item_on_3 {
     color: white;
     background-color: rgb(253, 206, 23);
 }
 
-/* 나쁨 */
 .EmotionItem.item_on_4 {
     color: white;
     background-color: rgb(253, 132, 70);
 }
 
-/* 완전 나쁨 */
 .EmotionItem.item_on_5 {
     color: white;
     background-color: rgb(253, 86, 95);
+}
+
+/* 마우스 오버 */
+@media (hover: hover) {
+    .EmotionItem:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+    .EmotionItem {
+        padding: 15px 0;
+        gap: 5px;
+    }
+
+    .EmotionItem img {
+        width: 75%;
+    }
+
+    .EmotionItem > div {
+        font-size: 14px;
+    }
 }

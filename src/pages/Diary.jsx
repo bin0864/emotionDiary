@@ -5,6 +5,7 @@ import Button from '../components/Button'
 import Viewer from '../components/Viewer'
 import useDiary from '../hooks/useDiary'
 import { getStringDate } from '../util/getStringDate'
+import useTitle from '../hooks/useTitle'
 
 const Diary = () => {
   const { id } = useParams()
@@ -12,6 +13,7 @@ const Diary = () => {
 
   const curDiaryItem = useDiary(id)
 
+  useTitle(`${id}번의 감정일기 보기`)
   if (!curDiaryItem) {
     return <div>데이터를 불러오는 중입니다.</div>
   }
